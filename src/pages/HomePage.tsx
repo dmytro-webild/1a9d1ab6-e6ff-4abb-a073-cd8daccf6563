@@ -11,8 +11,8 @@ export default function HomePage() {
     <>
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
-          title="WE RESTORE CARS TO PERFECTION"
-          description="Premium mobile car detailing delivered directly to your doorstep in Belfast. Professional showroom quality results."
+          title="BRINGING YOUR CAR BACK TO LIFE."
+          description="Premium mobile car detailing. Professional results. Delivered to your doorstep."
           stats={[
             {
               value: "500+",
@@ -27,15 +27,15 @@ export default function HomePage() {
               label: "Average Rating"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/photo-infiniti-g37-coupe-outdoors_158538-24739.jpg"
-          imageAlt="Photo of Infiniti G37 coupe outdoors"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg"
+          imageAlt="Glossy black Audi sports car with professional detailing finish"
           primaryButton={{
-            text: "Book Your Detail",
+            text: "BOOK YOUR DETAIL",
             href: "#cta-checker-flag-1"
           }}
           secondaryButton={{
-            text: "Explore Services",
-            href: "#services"
+            text: "VIEW OUR WORK",
+            href: "#gallery"
           }}
         />
       </div>
