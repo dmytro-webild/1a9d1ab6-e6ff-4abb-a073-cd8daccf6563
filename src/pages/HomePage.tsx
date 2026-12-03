@@ -47,50 +47,50 @@ export default function HomePage() {
             {
               title: "Mini Valet",
               description: "Safe exterior wash, tyre shine, glass cleaning, and light interior vacuuming.",
-              meta: "From £55",
+              meta: "From £45",
               href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/led-headlight-blue-car_23-2147962992.jpg",
-              imageAlt: "blue car headlight detail"
+              imageSrc: "photo://luxury car exterior hand foam wash detailing",
+              imageAlt: "Luxury car foam hand wash mobile detailing"
             },
             {
               title: "Deep Clean",
               description: "Full interior extraction, steam cleaning, odour removal, and carpet shampooing.",
               meta: "From £110",
               href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/car-wash-detailing-station_1303-22308.jpg",
-              imageAlt: "cleaning car chrome trim"
+              imageSrc: "photo://luxury car interior steam cleaning leather detailing vacuum",
+              imageAlt: "Luxury car interior deep clean and leather detailing"
             },
             {
               title: "Paint Correction",
               description: "Machine polishing to eliminate swirl marks and light scratches for high gloss.",
               meta: "From £250",
               href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/headlights-lamp-car_1203-7806.jpg",
-              imageAlt: "close up of car headlight"
+              imageSrc: "photo://luxury sports car paint machine polishing buffing",
+              imageAlt: "High gloss machine paint correction on luxury supercar"
             },
             {
               title: "Ceramic Protection",
               description: "Long-lasting hydrophobic ceramic coating providing high gloss and UV defence.",
               meta: "From £350",
               href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/preparing-car-before-spray-painting_1157-36581.jpg",
-              imageAlt: "Preparing a car before spray painting"
+              imageSrc: "photo://supercar ceramic coating hydrophobic water beading shine",
+              imageAlt: "Hydrophobic ceramic coating paint protection on luxury car"
             },
             {
               title: "Engine Bay Detail",
               description: "Deep degreasing, steam rinse, and protective plastic dressing for clean engine bays.",
               meta: "From £60",
               href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/car-being-taking-care-workshop_23-2149580562.jpg",
-              imageAlt: "Car being taking care of in workshop"
+              imageSrc: "photo://clean supercar engine bay detail steam cleaning",
+              imageAlt: "Detailed and dressed luxury car engine bay"
             },
             {
               title: "Headlight Restoration",
               description: "Wet sanding cloudy lenses back to crystal clear visibility with UV sealant.",
               meta: "From £65",
               href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/led-headlight-white-auto_23-2147963001.jpg",
-              imageAlt: "Led headlight of white auto"
+              imageSrc: "photo://luxury sports car LED headlight restoration polishing",
+              imageAlt: "Restored crystal clear luxury car headlight"
             }
           ]}
           viewText="Book"
@@ -103,7 +103,7 @@ export default function HomePage() {
           items={[
             {
               name: "Mini Valet",
-              price: "From £55",
+              price: "From £45",
               period: "per vehicle",
               description: "Essential exterior wash and interior refresh delivered directly to your Belfast address.",
               features: [
@@ -271,11 +271,11 @@ export default function HomePage() {
           title="Ready to give your vehicle a showroom detail?"
           primaryCta={{
             text: "Email to book",
-            href: "mailto:info@lamobiledetailing.co.uk"
+            href: "mailto:iinan9224@gmail.com"
           }}
           secondaryCta={{
-            text: "Call 07700 900123",
-            href: "tel:+447700900123"
+            text: "Call 07440 013756",
+            href: "tel:07440013756"
           }}
         />
       </div>
