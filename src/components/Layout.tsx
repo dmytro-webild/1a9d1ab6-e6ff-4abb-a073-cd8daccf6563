@@ -36,12 +36,16 @@ export default function Layout() {
           }}
           socials={[
             {
-              text: "Instagram",
-              href: "#"
+              text: "Instagram (@la.mobiledetailing)",
+              href: "https://www.instagram.com/la.mobiledetailing"
             },
             {
-              text: "Facebook",
-              href: "#"
+              text: "TikTok (@liban473)",
+              href: "https://www.tiktok.com/@liban473"
+            },
+            {
+              text: "Facebook (LA Mobile Detailing)",
+              href: "https://www.facebook.com/LAMobiledetailing"
             }
           ]}
         />
@@ -78,12 +82,16 @@ export default function Layout() {
               title: "Socials",
               links: [
                 {
-                  text: "Instagram",
-                  href: "#"
+                  text: "Instagram (@la.mobiledetailing)",
+                  href: "https://www.instagram.com/la.mobiledetailing"
                 },
                 {
-                  text: "Facebook",
-                  href: "#"
+                  text: "TikTok (@liban473)",
+                  href: "https://www.tiktok.com/@liban473"
+                },
+                {
+                  text: "Facebook (LA Mobile Detailing)",
+                  href: "https://www.facebook.com/LAMobiledetailing"
                 }
               ]
             },

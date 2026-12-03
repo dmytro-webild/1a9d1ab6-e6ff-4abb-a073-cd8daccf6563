@@ -1,7 +1,7 @@
 import HeroStatsTakeover from "@/components/sections/hero/HeroStatsTakeover";
 import FeaturesRideAlongRows from "@/components/sections/features/FeaturesRideAlongRows";
 import PricingLineColumns from "@/components/sections/pricing/PricingLineColumns";
-import GalleryRadialArc from "@/components/sections/gallery/GalleryRadialArc";
+import GalleryBeforeAfter from "@/components/sections/gallery/GalleryBeforeAfter";
 import TestimonialHighlightSkip from "@/components/sections/testimonial/TestimonialHighlightSkip";
 import FaqHighlightRows from "@/components/sections/faq/FaqHighlightRows";
 import CtaCheckerFlag from "@/components/sections/statement/CtaCheckerFlag";
@@ -156,41 +156,73 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryRadialArc" data-webild-section-id="GalleryRadialArc-1" data-section="gallery" data-gallery>
-        <GalleryRadialArc
-          title="Gallery"
-          items={[
+      <div id="gallery" data-webild-section="GalleryBeforeAfter" data-webild-section-id="GalleryBeforeAfter-1" data-section="gallery" data-gallery>
+        <GalleryBeforeAfter
+          title="BEFORE & AFTER TRANSFORMATIONS"
+          subtitle="Drag the interactive slider to experience the dramatic transformation our detailing delivers."
+          beforeImageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869629-mf8jc6ti.jpg"
+          beforeImageAlt="Dirty SUV before detailing treatment"
+          afterImageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg"
+          afterImageAlt="Glossy black SUV after professional detailing paint gloss"
+          seatImageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869631-uvda98no.jpg"
+          seatImageAlt="Car interior seat upholstery before and after stain extraction cleaning"
+          cardImageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869631-pubre2sw.jpg"
+          cardImageAlt="LA Mobile Detailing business card with social media and contact info"
+          socials={[
+            {
+              platform: "Instagram",
+              handle: "@la.mobiledetailing",
+              href: "https://www.instagram.com/la.mobiledetailing",
+              icon: "instagram"
+            },
+            {
+              platform: "TikTok",
+              handle: "@liban473",
+              href: "https://www.tiktok.com/@liban473",
+              icon: "tiktok"
+            },
+            {
+              platform: "Facebook",
+              handle: "LA Mobile Detailing",
+              href: "https://www.facebook.com/LAMobiledetailing",
+              icon: "facebook"
+            }
+          ]}
+          galleryItems={[
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg",
+              imageAlt: "Showroom Gloss Black SUV detail result",
+              tag: "Paint Gloss"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869631-uvda98no.jpg",
+              imageAlt: "Interior seat stain extraction before and after",
+              tag: "Interior"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869629-mf8jc6ti.jpg",
+              imageAlt: "SUV before detailing exterior mud",
+              tag: "Before Detail"
+            },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/service-worker-painting-car-auto-service_23-2149487037.jpg",
-              imageAlt: "Service worker painting car in auto service"
+              imageAlt: "Service worker painting car in auto service",
+              tag: "Polishing"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/auto-service-salon-doign-car-wrapping_23-2149593856.jpg",
-              imageAlt: "Auto service salon doign car wrapping"
+              imageAlt: "Auto service salon doing car detailing",
+              tag: "Protection"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/back-dark-car-with-red-rear-light_23-2147963061.jpg",
-              imageAlt: "Back of dark car with red rear light"
+              imageAlt: "Back of dark car with red rear light",
+              tag: "Ceramic"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26066.jpg",
-              imageAlt: "Man polish a car in a garage"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/hand-steering-wheel-car-dashboard-sunset-motion_169016-68631.jpg",
-              imageAlt: "Hand on steering wheel Car dashboard Sunset in motion"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26067.jpg",
-              imageAlt: "Man polish a car in a garage"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-painter-hazmat-suit-inside-car-shop_23-2149750038.jpg",
-              imageAlt: "Male painter in hazmat suit inside car shop"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-rear-light-new-white-automobile_23-2147963024.jpg",
-              imageAlt: "white car taillight detail"
+              imageAlt: "Man polishing a sports car",
+              tag: "Correction"
             }
           ]}
         />
