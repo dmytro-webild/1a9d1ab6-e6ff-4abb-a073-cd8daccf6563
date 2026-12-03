@@ -27,7 +27,7 @@ export default function HomePage() {
               label: "Average Rating"
             }
           ]}
-          imageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg?_wi=1"
           imageAlt="Glossy black Audi sports car with professional detailing finish"
           primaryButton={{
             text: "BOOK YOUR DETAIL",
@@ -188,7 +188,7 @@ export default function HomePage() {
           ]}
           galleryItems={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg?_wi=2",
               imageAlt: "Showroom Gloss Black SUV detail result",
               tag: "Paint Gloss"
             },
