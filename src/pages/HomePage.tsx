@@ -27,8 +27,8 @@ export default function HomePage() {
               label: "Average Rating"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/front-view-lights-brand-new-car_23-2148510550.jpg"
-          imageAlt="car headlight close up"
+          imageSrc="https://img.b2bpic.net/free-photo/photo-infiniti-g37-coupe-outdoors_158538-24739.jpg"
+          imageAlt="Photo of Infiniti G37 coupe outdoors"
           primaryButton={{
             text: "Book Your Detail",
             href: "#cta-checker-flag-1"
@@ -169,20 +169,20 @@ export default function HomePage() {
               imageAlt: "Auto service salon doign car wrapping"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/headlights-lamp-car_74190-2805.jpg",
-              imageAlt: "red car headlight detail"
+              imageSrc: "https://img.b2bpic.net/free-photo/back-dark-car-with-red-rear-light_23-2147963061.jpg",
+              imageAlt: "Back of dark car with red rear light"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26066.jpg",
               imageAlt: "Man polish a car in a garage"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-man-fashion-clothes-washing-car-car-wash-station-using-high-pressure-water-machine-man-wearing-white-t-shirt-jeans_1157-49902.jpg",
-              imageAlt: "Young man in fashion clothes washing car at car wash station using high pressure water machine. Man wearing white t-shirt and jeans"
+              imageSrc: "https://img.b2bpic.net/free-photo/hand-steering-wheel-car-dashboard-sunset-motion_169016-68631.jpg",
+              imageAlt: "Hand on steering wheel Car dashboard Sunset in motion"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/headlights-car_1232-2141.jpg",
-              imageAlt: "black car headlight detail"
+              imageSrc: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26067.jpg",
+              imageAlt: "Man polish a car in a garage"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/male-painter-hazmat-suit-inside-car-shop_23-2149750038.jpg",
@@ -206,22 +206,22 @@ export default function HomePage() {
               name: "Katie Kelly",
               role: "BMW M4 Owner",
               quote: "The paint correction eliminated years of swirl marks. *Looks better than the day* I collected it.",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-sport-girl_1157-7960.jpg",
-              imageAlt: "beautiful sport girl"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-pregnant-woman-opening-car-door_23-2147837510.jpg",
+              imageAlt: "Portrait of a young pregnant woman opening car door"
             },
             {
               name: "Daniel Reid",
               role: "Range Rover Owner",
               quote: "The interior deep clean removed every trace of pet hair. *Impeccable service right at my door.*",
-              imageSrc: "https://img.b2bpic.net/free-photo/stylish-indian-beard-man-black-leather-jacket-sunglasses-against-business-suv-car-india-model-posed-outdoor-streets-city_627829-2679.jpg",
-              imageAlt: "Stylish indian beard man at black leather jacket and sunglasses against business suv car India model posed outdoor at streets of city"
+              imageSrc: "https://img.b2bpic.net/free-photo/man-white-shirt-wipes-car-car-wash_1157-27340.jpg",
+              imageAlt: "Man in a white shirt wipes a car in a car wash"
             },
             {
               name: "Grace Patel",
               role: "Audi S5 Owner",
               quote: "Ceramic protection is fantastic. *Water sheets off immediately* and washing the car takes half the time.",
-              imageSrc: "https://img.b2bpic.net/free-photo/sexy-blond-female-black-costume-sits-round-black-chair-empty-room_613910-8198.jpg",
-              imageAlt: "Sexy blond female in a black costume sits on a round black chair in  empty room."
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193566.jpg",
+              imageAlt: "Close up on car care process"
             },
             {
               name: "Liam Bennett",
@@ -234,8 +234,8 @@ export default function HomePage() {
               name: "Rachel Ramirez",
               role: "Mercedes-AMG Owner",
               quote: "The wheels and engine bay look brand new. *Outstanding attention to detail* right at my home.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-choosimng-car-car-showroom_1303-26304.jpg",
-              imageAlt: "Young woman choosimng a car in a car showroom"
+              imageSrc: "https://img.b2bpic.net/free-photo/view-car-wash-from-back-vehicle_23-2148321846.jpg",
+              imageAlt: "View to a car wash from back of a vehicle"
             }
           ]}
         />
