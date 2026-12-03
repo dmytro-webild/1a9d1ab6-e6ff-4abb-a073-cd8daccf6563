@@ -169,32 +169,89 @@ const HeroStatsTakeover = ({
   const hasButtons = Boolean(primaryButton || secondaryButton);
   const shown = stats.slice(0, 3);
 
+  // Check if title has CAR BACK to split into signature 3-line layout
+  const isSignatureFormat = title.toUpperCase().includes("CAR BACK");
+  const signatureLines = [
+    { text: "BRINGING YOUR", isRed: false },
+    { text: "CAR BACK", isRed: true },
+    { text: "TO LIFE.", isRed: false },
+  ];
+
+  // Floating glossy bubbles matching reference image
+  const BUBBLES = [
+    { size: 54, top: "18%", left: "72%", delay: 0, duration: 6 },
+    { size: 76, top: "28%", left: "58%", delay: 1, duration: 7.5 },
+    { size: 40, top: "42%", left: "80%", delay: 0.4, duration: 6.5 },
+    { size: 96, top: "32%", left: "84%", delay: 1.8, duration: 8.5 },
+    { size: 28, top: "48%", left: "25%", delay: 1.2, duration: 5.5 },
+    { size: 20, top: "22%", left: "46%", delay: 0.6, duration: 6.2 },
+    { size: 64, top: "70%", left: "45%", delay: 1.5, duration: 7.2 },
+    { size: 36, top: "62%", left: "64%", delay: 2.0, duration: 8 },
+    { size: 44, top: "80%", left: "68%", delay: 0.2, duration: 6.8 },
+  ];
+
   return (
     <section
       ref={sectionRef}
       data-surface="deep"
       aria-label={ariaLabel || "Hero section"}
-      className={cn("relative flex min-h-svh flex-col overflow-hidden bg-deep text-white lg:h-svh lg:min-h-[40rem]", className)}
+      className={cn("relative flex min-h-svh flex-col overflow-hidden bg-[#0a0a0a] text-white lg:min-h-[45rem]", className)}
     >
-      <motion.div aria-hidden="true" style={reduce ? undefined : ({ y: photoY } as unknown as MotionStyle)} className="absolute inset-0">
+      {/* Ambient Red & Dark Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(217,20,36,0.18)_0%,transparent_70%)]"
+      />
+
+      <motion.div aria-hidden="true" style={reduce ? undefined : ({ y: photoY } as unknown as MotionStyle)} className="absolute inset-0 z-0">
         <motion.div
-          initial={reduce ? false : { scale: 1.2 }}
+          initial={reduce ? false : { scale: 1.15 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.3, ease: expoOut, delay: base }}
           className="relative size-full [--brush:clamp(9rem,15vw,15rem)]"
         >
-          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.92] lg:grayscale" />
-          <Media ref={colourRef} src={imageSrc} alt="" decoding="async" className="absolute inset-0 hidden size-full object-cover lg:block" />
+          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover object-center brightness-[0.88] contrast-[1.08]" />
+          <Media ref={colourRef} src={imageSrc} alt="" decoding="async" className="absolute inset-0 hidden size-full object-cover object-center brightness-[0.95] lg:block" />
         </motion.div>
       </motion.div>
       {imageAlt && <p className="sr-only">{imageAlt}</p>}
 
+      {/* Hero dark overlay gradient */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.45)_100%),linear-gradient(0deg,rgb(0_0_0/0.55)_0%,transparent_45%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.92)_0%,rgba(10,10,10,0.65)_50%,rgba(10,10,10,0.85)_100%)]"
       />
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Floating Glossy Bubbles Effect */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {BUBBLES.map((bubble, i) => (
+          <motion.div
+            key={i}
+            initial={{ y: 0, opacity: 0.35 }}
+            animate={reduce ? undefined : { y: [-12, 12, -12], opacity: [0.35, 0.65, 0.35] }}
+            transition={{
+              duration: bubble.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: bubble.delay,
+            }}
+            style={{
+              width: bubble.size,
+              height: bubble.size,
+              top: bubble.top,
+              left: bubble.left,
+              background: "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.65) 85%, rgba(255,255,255,0.2) 100%)",
+              boxShadow: "inset 0 0 10px rgba(255, 255, 255, 0.3), 0 0 18px rgba(217, 20, 36, 0.2)",
+            }}
+            className="absolute rounded-full border border-white/25 backdrop-blur-[0.5px]"
+          >
+            {/* Specular reflection dot */}
+            <div className="absolute top-[18%] left-[20%] h-[24%] w-[24%] rounded-full bg-white/70 blur-[0.5px]" />
+          </motion.div>
+        ))}
+      </div>
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {LINE_DELAYS.map((delay, i) => (
           <motion.div
             key={i}
@@ -202,48 +259,73 @@ const HeroStatsTakeover = ({
             animate={{ scaleY: 1 }}
             transition={{ duration: 1.1, ease: power3InOut, delay: base + 0.05 + delay / 2 }}
             style={{ left: `${((i + 1) * 100) / 7}%` }}
-            className={cn("absolute inset-y-0 w-px origin-top bg-white/15", (i === 1 || i === 4) && "hidden md:block")}
+            className={cn("absolute inset-y-0 w-px origin-top bg-white/10", (i === 1 || i === 4) && "hidden md:block")}
           />
         ))}
       </div>
 
-      <div className="relative mx-auto flex w-[var(--container)] flex-1 flex-col gap-[clamp(1.5rem,4vh,2.5rem)] pb-[clamp(1.5rem,5vh,3rem)] pt-[clamp(5.5rem,14vh,8rem)]">
+      <div className="relative z-20 mx-auto flex w-[var(--container)] flex-1 flex-col justify-between pb-[clamp(2rem,6vh,4rem)] pt-[clamp(6rem,14vh,9rem)]">
         <div className="flex-1" />
 
-        <div className="relative flex flex-col gap-[2rem] lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex min-w-0 max-w-[36rem] flex-col gap-[1.5rem]">
-            <h1 aria-label={title} className="text-balance text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[1] [overflow-wrap:anywhere]">
-              <div aria-hidden="true">
-                {words.map((word, i) => (
-                  <div key={`${i}-${word}`} className="inline-block overflow-hidden align-top">
-                    <motion.div {...rise(textAt + 0.2 + i * 0.05)} className="whitespace-pre">
-                      {`${word}${i < words.length - 1 ? " " : ""}`}
-                    </motion.div>
-                  </div>
-                ))}
-              </div>
-            </h1>
+        <div className="relative flex flex-col gap-[2.5rem] lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex min-w-0 max-w-[42rem] flex-col gap-[1.5rem]">
+            {isSignatureFormat ? (
+              <h1 aria-label={title} className="text-balance text-[clamp(2.75rem,2rem+4.5vw,5.75rem)] font-[family-name:var(--font-heading)] uppercase leading-[0.95] tracking-tight">
+                <div aria-hidden="true" className="flex flex-col gap-0.5">
+                  {signatureLines.map((line, i) => (
+                    <div key={i} className="overflow-hidden">
+                      <motion.div
+                        {...rise(textAt + 0.2 + i * 0.08)}
+                        className={cn("whitespace-nowrap font-[family-name:var(--font-heading)] uppercase", line.isRed ? "text-[#d91424]" : "text-white")}
+                      >
+                        {line.text}
+                      </motion.div>
+                    </div>
+                  ))}
+                </div>
+              </h1>
+            ) : (
+              <h1 aria-label={title} className="text-balance text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[0.95] [overflow-wrap:anywhere]">
+                <div aria-hidden="true">
+                  {words.map((word, i) => (
+                    <div key={`${i}-${word}`} className="inline-block overflow-hidden align-top">
+                      <motion.div {...rise(textAt + 0.2 + i * 0.05)} className="whitespace-pre">
+                        {`${word}${i < words.length - 1 ? " " : ""}`}
+                      </motion.div>
+                    </div>
+                  ))}
+                </div>
+              </h1>
+            )}
+
             {description && (
               <div className="overflow-hidden">
-                <motion.p {...rise(textAt + 0.3)} className="text-pretty text-[length:var(--text-body)] leading-[1.4] text-white/85">
+                <motion.p {...rise(textAt + 0.35)} className="max-w-md text-pretty text-[clamp(1rem,0.9rem+0.4vw,1.2rem)] font-sans leading-[1.45] text-white/85">
                   {description}
                 </motion.p>
               </div>
             )}
+
             {hasButtons && (
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: "1rem" }}
                 animate={{ opacity: 1, y: "0rem" }}
-                transition={{ duration: 0.7, ease: expoOut, delay: textAt + 0.4 }}
-                className="flex flex-wrap gap-[0.75rem]"
+                transition={{ duration: 0.7, ease: expoOut, delay: textAt + 0.45 }}
+                className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4"
               >
                 {primaryButton && (
-                  <a href={primaryButton.href} className="btn-primary group">
+                  <a
+                    href={primaryButton.href}
+                    className="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-[var(--radius-button)] bg-[#d91424] px-8 py-3.5 font-[family-name:var(--font-heading)] text-[length:var(--text-label)] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#d91424]/30 transition-all duration-300 hover:scale-[1.02] hover:bg-[#be101e] active:scale-[0.98] sm:w-auto"
+                  >
                     <NickhoRollLabel text={primaryButton.text} />
                   </a>
                 )}
                 {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary group">
+                  <a
+                    href={secondaryButton.href}
+                    className="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-[var(--radius-button)] border-2 border-white/90 bg-transparent px-8 py-3.5 font-[family-name:var(--font-heading)] text-[length:var(--text-label)] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:scale-[1.02] hover:border-white hover:bg-white/10 active:scale-[0.98] sm:w-auto"
+                  >
                     <NickhoRollLabel text={secondaryButton.text} />
                   </a>
                 )}
@@ -261,7 +343,7 @@ const HeroStatsTakeover = ({
                     duration={1.2}
                     ease={power3Out}
                     stagger={0.07}
-                    className="font-[family-name:var(--font-heading)] text-[clamp(2rem,1.2rem+2.6vw,4rem)] uppercase"
+                    className="font-[family-name:var(--font-heading)] text-[clamp(2rem,1.2rem+2.6vw,4rem)] uppercase text-white"
                   />
                   <div className="overflow-hidden">
                     <motion.p {...rise(textAt + 0.15 + i * 0.12)} className="text-[length:var(--text-small)] leading-[1.4] text-white/80">
