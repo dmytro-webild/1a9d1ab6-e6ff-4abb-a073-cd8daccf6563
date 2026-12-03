@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&display=swap");
+@import "tailwindcss";
+@import "./styles/animations.css";
+@import "./styles/masks.css";
+
+@theme {
+  --breakpoint-lg: 55rem;
+}
+
+/* webild:theme-ai */
+:root {
+  --primary-cta: #d91424;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #1a1a1a;
+  --secondary-cta-text: #f5f5f5;
+  --background-accent: #ff625c;
+
+  --background: #0d0d0d;
+  --foreground: #f5f5f5;
+  --card: #0d0d0d;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #1a1a1a;
+  --muted-foreground: #acacac;
+  --accent: var(--background-accent);
+  --accent-foreground: #2f2f2f;
+  --deep: #000000;
+  --deep-foreground: #989898;
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+  --border: #212121;
+  --input: #1a1a1a;
+  --ring: var(--primary-cta);
+
+  --font-heading: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Arimo", Helvetica, Arial, sans-serif;
+  --heading-weight: 400;
+  --heading-tracking: 0em;
+  --heading-leading: 1.1;
+  --text-display: clamp(5rem, 2.214rem + 11.43vw, 12.5rem);
+  --text-h1: clamp(2.5rem, 2.268rem + 0.952vw, 3.125rem);
+  --text-h2: clamp(1.75rem, 1.657rem + 0.381vw, 2rem);
+  --text-h3: clamp(1.25rem, 1.111rem + 0.571vw, 1.625rem);
+  --text-body-lg: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  --text-body: clamp(0.9375rem, 0.91rem + 0.1vw, 1rem);
+  --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-label: 1rem;
+  --label-tracking: 0em;
+  --label-case: uppercase;
+
+  --gutter: clamp(1.5rem, 0.2rem + 5.333vw, 5rem);
+  --max-w: 1280px;
+  --container: min(100% - 2 * var(--gutter), var(--max-w));
+  --section-space: clamp(4rem, 2.514rem + 6.095vw, 8rem);
+  --gap: clamp(1rem, 0.81rem + 0.76vw, 1.5rem);
+  --grid-columns: 12;
+
+  --radius: 0.25rem;
+  --radius-card: 0.5rem;
+  --radius-button: 0.25rem;
+  --radius-image: 0.25rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --dur-fast: 0.35s;
+  --dur-base: 0.6s;
+  --dur-slow: 1.2s;
+  --reveal-distance: 2.5rem;
+
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+  --font-mono: var(--font-body);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  main :is(h1, h2, h3, h4, p, li, blockquote) {
+    text-wrap: balance !important;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Arimo", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.4;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
+    line-height: var(--heading-leading);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-secondary {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-button);
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      scale 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .btn-primary::before,
+  .btn-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transition:
+      scale 0.75s cubic-bezier(0.19, 1, 0.22, 1),
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .btn-primary:hover::before,
+  .btn-secondary:hover::before {
+    scale: 1.025 1.035;
+    transition-delay: 0.05s;
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    scale: 0.955 0.925;
+  }
+
+  .btn-primary {
+    color: var(--primary-foreground);
+  }
+
+  .btn-primary::before {
+    background: var(--primary);
+  }
+
+  .btn-secondary {
+    color: var(--secondary-foreground);
+  }
+
+  .btn-secondary::before {
+    background: var(--secondary);
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--muted-foreground);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .btn-link:hover {
+    color: var(--foreground);
+  }
+
+  [data-button="ink"] .btn-primary {
+    color: var(--deep-foreground);
+  }
+
+  [data-button="ink"] .btn-primary::before {
+    background: var(--deep);
+  }
+
+  [data-button="ink"] .btn-secondary::before {
+    background: var(--accent);
+  }
+
+  [data-button="ink"] .btn-secondary {
+    color: var(--accent-foreground);
+  }
+
+  [data-button="outline"] .btn-primary::before,
+  [data-button="outline"] .btn-secondary::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  [data-button="outline"] .btn-primary {
+    color: var(--foreground);
+  }
+
+  [data-button="outline"] .btn-primary:hover::before {
+    background: var(--accent);
+    box-shadow: none;
+  }
+
+  [data-button="outline"] .btn-primary:hover {
+    color: var(--accent-foreground);
+  }
+
+  [data-button="outline"] .btn-secondary {
+    color: var(--muted-foreground);
+  }
+
+  [data-surface="deep"] .btn-secondary {
+    color: var(--deep);
+  }
+
+  [data-surface="deep"] .btn-secondary::before {
+    background: var(--deep-foreground);
+    box-shadow: none;
+  }
+
+  [data-button="ink"] [data-surface="deep"] .btn-primary,
+  [data-button="outline"] [data-surface="deep"] .btn-primary {
+    color: var(--accent-foreground);
+  }
+
+  [data-button="ink"] [data-surface="deep"] .btn-primary::before,
+  [data-button="outline"] [data-surface="deep"] .btn-primary::before {
+    background: var(--accent);
+    box-shadow: none;
+  }
+
+  .kit-card {
+    background: var(--card);
+    color: var(--card-foreground);
+    border-radius: var(--radius-card);
+  }
+
+  [data-card="rule"] .kit-card {
+    background: transparent;
+    color: inherit;
+    border-radius: 0;
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, currentColor 20%, transparent);
+    transition: box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  [data-card="rule"] .kit-card:hover {
+    box-shadow: inset 0 -1px 0 var(--accent);
+  }
+
+  [data-card="ink"] .kit-card {
+    background: var(--deep);
+    color: var(--deep-foreground);
+  }
+
+  .kit-pattern {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  main:has(> .kit-pattern) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-pattern="columns"] .kit-pattern {
+    display: block;
+    background-image: linear-gradient(to right, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    background-size: calc(100% / 7) 100%;
+    background-position: 0 0;
+  }
+
+  [data-pattern="rails"] .kit-pattern {
+    display: block;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px);
+    background-size: 1px 100%, 1px 100%;
+    background-position: calc(100% / 7) 0, calc(600% / 7) 0;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-primary::before,
+  .btn-secondary::before,
+  .btn-link,
+  .kit-card {
+    transition: none;
+  }
+}

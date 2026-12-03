@@ -1,0 +1,10 @@
+src/components/Layout.tsx
+src/components/sections/faq/FaqHighlightRows.tsx
+src/components/sections/features/FeaturesRideAlongRows.tsx
+src/components/sections/footer/FooterColumnLines.tsx
+src/components/sections/gallery/GalleryRadialArc.tsx
+src/components/sections/hero/HeroStatsTakeover.tsx
+src/components/sections/pricing/PricingLineColumns.tsx
+src/components/sections/statement/CtaCheckerFlag.tsx
+src/components/sections/testimonial/TestimonialHighlightSkip.tsx
+src/pages/HomePage.tsx
