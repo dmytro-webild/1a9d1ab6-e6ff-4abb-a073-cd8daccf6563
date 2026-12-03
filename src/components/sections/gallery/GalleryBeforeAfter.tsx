@@ -26,7 +26,7 @@ type GalleryBeforeAfterProps = {
   afterImageAlt?: string;
   seatImageSrc: string;
   seatImageAlt?: string;
-  cardImageSrc: string;
+  cardImageSrc?: string;
   cardImageAlt?: string;
   socials: SocialLink[];
   galleryItems: Photo[];
@@ -85,8 +85,6 @@ export default function GalleryBeforeAfter({
   afterImageAlt = "Vehicle after detailing clean glossy finish",
   seatImageSrc,
   seatImageAlt = "Car interior upholstery seat before and after steam cleaning restoration",
-  cardImageSrc,
-  cardImageAlt = "LA Mobile Detailing business card with contact and social media details",
   socials,
   galleryItems,
   ariaLabel,
@@ -274,37 +272,51 @@ export default function GalleryBeforeAfter({
             </div>
           </div>
 
-          {/* Business Card & Direct Social Media Connect Card */}
-          <div className="flex flex-col justify-between rounded-[var(--radius-card,1.5rem)] border border-border/50 bg-card p-6 shadow-xl">
+          {/* Direct Social Media Connect Card */}
+          <div className="flex flex-col justify-between rounded-[var(--radius-card,1.5rem)] border border-border/50 bg-card p-6 md:p-8 shadow-xl">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="rounded-full bg-primary/20 text-primary border border-primary/30 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
                   Connect With Us
                 </span>
-                <span className="text-xs text-muted-foreground font-mono">Official Business Card</span>
+                <span className="text-xs text-muted-foreground font-mono">Official Channels</span>
               </div>
               <h3 className="font-heading text-[length:var(--text-h3)] uppercase mb-2">Follow LA Mobile Detailing</h3>
-              <p className="text-muted-foreground text-[length:var(--text-small)] mb-4">
+              <p className="text-muted-foreground text-[length:var(--text-small)] mb-6">
                 Follow our latest transformations, customer reviews, and behind-the-scenes detailing videos across social media.
               </p>
             </div>
 
-            {/* Attached Business Card Display */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-image,1rem)] border border-border/40 mb-4 shadow-md group">
-              <img src={cardImageSrc} alt={cardImageAlt} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            </div>
-
             {/* Social Links List */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto">
               {socials.map((soc) => (
                 <a
                   key={soc.platform}
                   href={soc.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex flex-col items-center justify-center p-3 rounded-[var(--radius-button,0.75rem)] border border-border/60 bg-muted/40 hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 text-center group"
+                  className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-button,0.75rem)] border border-border/60 bg-muted/40 hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 text-center group shadow-sm"
                 >
-                  <span className="text-xs font-mono uppercase font-bold text-muted-foreground group-hover:text-primary-foreground/90">
+                  <div className="mb-2.5 p-2 rounded-full bg-background/60 group-hover:bg-white/20 text-foreground group-hover:text-primary-foreground transition-colors">
+                    {soc.platform.toLowerCase().includes("instagram") ? (
+                      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    ) : soc.platform.toLowerCase().includes("tiktok") ? (
+                      <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-5.2-1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V5.9a6.34 6.34 0 0 0-1-.08A6.34 6.34 0 1 0 15.7 12V8.2a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.88.37z" />
+                      </svg>
+                    ) : soc.platform.toLowerCase().includes("facebook") ? (
+                      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                      </svg>
+                    ) : (
+                      <span className="text-xs font-bold font-mono">{soc.platform[0]}</span>
+                    )}
+                  </div>
+                  <span className="text-xs font-mono uppercase font-bold text-muted-foreground group-hover:text-primary-foreground/90 mb-0.5">
                     {soc.platform}
                   </span>
                   <span className="text-xs font-semibold truncate max-w-full group-hover:text-primary-foreground">

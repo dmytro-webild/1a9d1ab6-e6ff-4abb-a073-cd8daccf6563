@@ -166,8 +166,6 @@ export default function HomePage() {
           afterImageAlt="Glossy black SUV after professional detailing paint gloss"
           seatImageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869631-uvda98no.jpg"
           seatImageAlt="Car interior seat upholstery before and after stain extraction cleaning"
-          cardImageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869631-pubre2sw.jpg"
-          cardImageAlt="LA Mobile Detailing business card with social media and contact info"
           socials={[
             {
               platform: "Instagram",
