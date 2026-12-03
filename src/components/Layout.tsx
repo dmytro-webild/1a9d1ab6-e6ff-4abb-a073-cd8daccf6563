@@ -91,12 +91,12 @@ export default function Layout() {
               title: "Contact",
               links: [
                 {
-                  text: "info@lamobiledetailing.co.uk",
-                  href: "mailto:info@lamobiledetailing.co.uk"
+                  text: "iinan9224@gmail.com",
+                  href: "mailto:iinan9224@gmail.com"
                 },
                 {
-                  text: "+447700900123",
-                  href: "tel:+447700900123"
+                  text: "07440 013756",
+                  href: "tel:07440013756"
                 }
               ]
             }
