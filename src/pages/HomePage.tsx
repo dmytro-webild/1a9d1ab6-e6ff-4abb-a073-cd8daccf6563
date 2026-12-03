@@ -49,48 +49,48 @@ export default function HomePage() {
               description: "Safe exterior wash, tyre shine, glass cleaning, and light interior vacuuming.",
               meta: "From £45",
               href: "#cta-checker-flag-1",
-              imageSrc: "photo://luxury car exterior hand foam wash detailing",
-              imageAlt: "Luxury car foam hand wash mobile detailing"
+              imageSrc: "https://img.b2bpic.net/free-photo/man-wash-car-using-shampoo_1150-6983.jpg",
+              imageAlt: "Man wash car using shampoo"
             },
             {
               title: "Deep Clean",
               description: "Full interior extraction, steam cleaning, odour removal, and carpet shampooing.",
               meta: "From £110",
               href: "#cta-checker-flag-1",
-              imageSrc: "photo://luxury car interior steam cleaning leather detailing vacuum",
-              imageAlt: "Luxury car interior deep clean and leather detailing"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193595.jpg",
+              imageAlt: "Close up on car care process"
             },
             {
               title: "Paint Correction",
               description: "Machine polishing to eliminate swirl marks and light scratches for high gloss.",
               meta: "From £250",
               href: "#cta-checker-flag-1",
-              imageSrc: "photo://luxury sports car paint machine polishing buffing",
-              imageAlt: "High gloss machine paint correction on luxury supercar"
+              imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-man-cleaning-car-s-back-headlight-with-microfiber-cloth_181624-46344.jpg",
+              imageAlt: "Selective focus shot of a man cleaning cars back headlight with a microfiber cloth"
             },
             {
               title: "Ceramic Protection",
               description: "Long-lasting hydrophobic ceramic coating providing high gloss and UV defence.",
               meta: "From £350",
               href: "#cta-checker-flag-1",
-              imageSrc: "photo://supercar ceramic coating hydrophobic water beading shine",
-              imageAlt: "Hydrophobic ceramic coating paint protection on luxury car"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-cleaning-car-interior_23-2148194086.jpg",
+              imageAlt: "Close up of person cleaning car interior"
             },
             {
               title: "Engine Bay Detail",
               description: "Deep degreasing, steam rinse, and protective plastic dressing for clean engine bays.",
               meta: "From £60",
               href: "#cta-checker-flag-1",
-              imageSrc: "photo://clean supercar engine bay detail steam cleaning",
-              imageAlt: "Detailed and dressed luxury car engine bay"
+              imageSrc: "https://img.b2bpic.net/free-photo/waiting-client-repairing-is-done-black-keys-leaning-hood-automobile_146671-16578.jpg",
+              imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile"
             },
             {
               title: "Headlight Restoration",
               description: "Wet sanding cloudy lenses back to crystal clear visibility with UV sealant.",
               meta: "From £65",
               href: "#cta-checker-flag-1",
-              imageSrc: "photo://luxury sports car LED headlight restoration polishing",
-              imageAlt: "Restored crystal clear luxury car headlight"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193568.jpg",
+              imageAlt: "Close up on car care process"
             }
           ]}
           viewText="Book"
