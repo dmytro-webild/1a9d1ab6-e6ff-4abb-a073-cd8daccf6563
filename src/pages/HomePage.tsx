@@ -5,6 +5,7 @@ import GalleryBeforeAfter from "@/components/sections/gallery/GalleryBeforeAfter
 import TestimonialHighlightSkip from "@/components/sections/testimonial/TestimonialHighlightSkip";
 import FaqHighlightRows from "@/components/sections/faq/FaqHighlightRows";
 import CtaCheckerFlag from "@/components/sections/statement/CtaCheckerFlag";
+import BookingSection from "@/components/sections/booking/BookingSection";
 
 export default function HomePage() {
   return (
@@ -26,7 +27,7 @@ export default function HomePage() {
               title: "Mini Valet",
               description: "Safe exterior wash, tyre shine, glass cleaning, and light interior vacuuming.",
               meta: "From £45",
-              href: "#cta-checker-flag-1",
+              href: "#booking",
               imageSrc: "https://img.b2bpic.net/free-photo/man-wash-car-using-shampoo_1150-6983.jpg",
               imageAlt: "Man wash car using shampoo"
             },
@@ -34,7 +35,7 @@ export default function HomePage() {
               title: "Deep Clean",
               description: "Full interior extraction, steam cleaning, odour removal, and carpet shampooing.",
               meta: "From £110",
-              href: "#cta-checker-flag-1",
+              href: "#booking",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193595.jpg",
               imageAlt: "Close up on car care process"
             },
@@ -42,7 +43,7 @@ export default function HomePage() {
               title: "Paint Correction",
               description: "Machine polishing to eliminate swirl marks and light scratches for high gloss.",
               meta: "From £250",
-              href: "#cta-checker-flag-1",
+              href: "#booking",
               imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-man-cleaning-car-s-back-headlight-with-microfiber-cloth_181624-46344.jpg",
               imageAlt: "Selective focus shot of a man cleaning car's back headlight with a microfiber cloth"
             },
@@ -50,7 +51,7 @@ export default function HomePage() {
               title: "Ceramic Protection",
               description: "Long-lasting hydrophobic ceramic coating providing high gloss and UV defence.",
               meta: "From £350",
-              href: "#cta-checker-flag-1",
+              href: "#booking",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-cleaning-car-interior_23-2148194086.jpg",
               imageAlt: "Close up of person cleaning car interior"
             },
@@ -58,7 +59,7 @@ export default function HomePage() {
               title: "Engine Bay Detail",
               description: "Deep degreasing, steam rinse, and protective plastic dressing for clean engine bays.",
               meta: "From £60",
-              href: "#cta-checker-flag-1",
+              href: "#booking",
               imageSrc: "https://img.b2bpic.net/free-photo/waiting-client-repairing-is-done-black-keys-leaning-hood-automobile_146671-16578.jpg",
               imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile"
             }
@@ -83,7 +84,7 @@ export default function HomePage() {
               ],
               cta: {
                 text: "Book Mini Valet",
-                href: "#cta-checker-flag-1"
+                href: "#booking"
               },
               featured: false
             },
@@ -100,7 +101,7 @@ export default function HomePage() {
               ],
               cta: {
                 text: "Book Deep Clean",
-                href: "#cta-checker-flag-1"
+                href: "#booking"
               },
               featured: true
             },
@@ -117,12 +118,16 @@ export default function HomePage() {
               ],
               cta: {
                 text: "Book Ceramic",
-                href: "#cta-checker-flag-1"
+                href: "#booking"
               },
               featured: false
             }
           ]}
         />
+      </div>
+
+      <div id="booking" data-webild-section="BookingSection" data-webild-section-id="BookingSection-1" data-section="booking">
+        <BookingSection />
       </div>
 
       <div id="gallery" data-webild-section="GalleryBeforeAfter" data-webild-section-id="GalleryBeforeAfter-1" data-section="gallery" data-gallery>
@@ -269,8 +274,8 @@ export default function HomePage() {
         <CtaCheckerFlag
           title="Ready to give your vehicle a showroom detail?"
           primaryCta={{
-            text: "Email to book",
-            href: "mailto:iinan9224@gmail.com"
+            text: "Book Online Now",
+            href: "#booking"
           }}
           secondaryCta={{
             text: "Call 07440 013756",

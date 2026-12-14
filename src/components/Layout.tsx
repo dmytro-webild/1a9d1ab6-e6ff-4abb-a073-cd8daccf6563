@@ -18,6 +18,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Booking",
+              href: "#booking"
+            },
+            {
               name: "Gallery",
               href: "#gallery"
             },
@@ -27,12 +31,12 @@ export default function Layout() {
             },
             {
               name: "Contact",
-              href: "#cta-checker-flag-1"
+              href: "#booking"
             }
           ]}
           cta={{
             text: "Book Your Detail",
-            href: "#cta-checker-flag-1"
+            href: "#booking"
           }}
           socials={[
             {
@@ -65,8 +69,12 @@ export default function Layout() {
                   href: "#home"
                 },
                 {
-                  text: "Services",
+                  text: "Services & Pricing",
                   href: "#services"
+                },
+                {
+                  text: "Book Online",
+                  href: "#booking"
                 },
                 {
                   text: "Transformations",
