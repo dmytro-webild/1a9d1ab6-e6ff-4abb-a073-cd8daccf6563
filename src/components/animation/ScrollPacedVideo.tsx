@@ -85,7 +85,7 @@ const ZoomTitle = ({ text, index, count, progress, reduce }: { text: string; ind
 };
 
 const ScrollPacedVideo = ({
-  videoSrc = "video://luxury black car mobile detailing polish application glossy car wash",
+  videoSrc = "https://videos.pexels.com/video-files/13643101/13643101-hd_1280_720_24fps.mp4",
   posterSrc,
   titles = [],
   children,
