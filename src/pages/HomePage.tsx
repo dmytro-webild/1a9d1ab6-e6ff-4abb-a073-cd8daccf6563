@@ -11,32 +11,9 @@ export default function HomePage() {
     <>
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
-          description="Premium mobile car detailing. Professional results. Delivered to your doorstep."
-          stats={[
-            {
-              value: "500+",
-              label: "Cars Detailed"
-            },
-            {
-              value: "100%",
-              label: "Satisfaction"
-            },
-            {
-              value: "5.0",
-              label: "Average Rating"
-            }
-          ]}
           imageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg?_wi=1"
           imageAlt="Glossy black Audi sports car with professional detailing finish"
           videoSrc="https://videos.pexels.com/video-files/6158070/6158070-hd_1280_720_30fps.mp4"
-          primaryButton={{
-            text: "BOOK YOUR DETAIL",
-            href: "#cta-checker-flag-1"
-          }}
-          secondaryButton={{
-            text: "VIEW OUR WORK",
-            href: "#gallery"
-          }}
         />
       </div>
 
