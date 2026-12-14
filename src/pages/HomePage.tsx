@@ -11,7 +11,6 @@ export default function HomePage() {
     <>
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
-          title="BRINGING YOUR CAR BACK TO LIFE."
           description="Premium mobile car detailing. Professional results. Delivered to your doorstep."
           stats={[
             {

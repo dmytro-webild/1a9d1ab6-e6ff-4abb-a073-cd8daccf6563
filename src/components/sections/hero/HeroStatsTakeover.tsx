@@ -34,7 +34,7 @@ type Button = { text: string; href: string };
 type Stat = { value: string; label: string };
 
 type HeroStatsTakeoverProps = {
-  title: string;
+  title?: string;
   description?: string;
   stats?: Stat[];
   imageSrc?: string;
@@ -192,12 +192,12 @@ const HeroStatsTakeover = ({
     transition: { duration: 0.7, ease: expoOut, delay },
   });
 
-  const words = title.split(/\s+/).filter(Boolean);
+  const words = (title || "").split(/\s+/).filter(Boolean);
   const hasButtons = Boolean(primaryButton || secondaryButton);
   const shown = stats.slice(0, 3);
 
   // Signature 3-line layout when title contains CAR BACK
-  const isSignatureFormat = title.toUpperCase().includes("CAR BACK");
+  const isSignatureFormat = Boolean(title && title.toUpperCase().includes("CAR BACK"));
   const signatureLines = [
     { text: "BRINGING YOUR", isRed: false },
     { text: "CAR BACK", isRed: true },
@@ -308,33 +308,37 @@ const HeroStatsTakeover = ({
 
           <div className="relative flex flex-col gap-[2.5rem] lg:flex-row lg:items-end lg:justify-between">
             <div className="flex min-w-0 max-w-[42rem] flex-col gap-[1.5rem]">
-              {isSignatureFormat ? (
-                <h1 aria-label={title} className="text-balance text-[clamp(2.75rem,2rem+4.5vw,5.75rem)] font-[family-name:var(--font-heading)] uppercase leading-[0.95] tracking-tight">
-                  <div aria-hidden="true" className="flex flex-col gap-0.5">
-                    {signatureLines.map((line, i) => (
-                      <div key={i} className="overflow-hidden">
-                        <motion.div
-                          {...rise(textAt + 0.2 + i * 0.08)}
-                          className={cn("whitespace-nowrap font-[family-name:var(--font-heading)] uppercase", line.isRed ? "text-[#d91424]" : "text-white")}
-                        >
-                          {line.text}
-                        </motion.div>
+              {Boolean(title && title.trim()) && (
+                isSignatureFormat ? (
+                  <h1 aria-label={title} className="text-balance text-[clamp(2.75rem,2rem+4.5vw,5.75rem)] font-[family-name:var(--font-heading)] uppercase leading-[0.95] tracking-tight">
+                    <div aria-hidden="true" className="flex flex-col gap-0.5">
+                      {signatureLines.map((line, i) => (
+                        <div key={i} className="overflow-hidden">
+                          <motion.div
+                            {...rise(textAt + 0.2 + i * 0.08)}
+                            className={cn("whitespace-nowrap font-[family-name:var(--font-heading)] uppercase", line.isRed ? "text-[#d91424]" : "text-white")}
+                          >
+                            {line.text}
+                          </motion.div>
+                        </div>
+                      ))}
+                    </div>
+                  </h1>
+                ) : (
+                  words.length > 0 && (
+                    <h1 aria-label={title} className="text-balance text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[0.95] [overflow-wrap:anywhere]">
+                      <div aria-hidden="true">
+                        {words.map((word, i) => (
+                          <div key={`${i}-${word}`} className="inline-block overflow-hidden align-top">
+                            <motion.div {...rise(textAt + 0.2 + i * 0.05)} className="whitespace-pre">
+                              {`${word}${i < words.length - 1 ? " " : ""}`}
+                            </motion.div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </h1>
-              ) : (
-                <h1 aria-label={title} className="text-balance text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[0.95] [overflow-wrap:anywhere]">
-                  <div aria-hidden="true">
-                    {words.map((word, i) => (
-                      <div key={`${i}-${word}`} className="inline-block overflow-hidden align-top">
-                        <motion.div {...rise(textAt + 0.2 + i * 0.05)} className="whitespace-pre">
-                          {`${word}${i < words.length - 1 ? " " : ""}`}
-                        </motion.div>
-                      </div>
-                    ))}
-                  </div>
-                </h1>
+                    </h1>
+                  )
+                )
               )}
 
               {description && (
