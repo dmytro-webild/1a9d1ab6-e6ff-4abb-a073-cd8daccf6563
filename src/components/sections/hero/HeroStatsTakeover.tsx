@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import NickhoOdometer from "@/components/kit/NickhoOdometer";
 import Media from "@/components/kit/Media";
+import GrainGradientBackground from "@/components/backgrounds/GrainGradientBackground";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -197,6 +198,16 @@ const HeroStatsTakeover = ({
       aria-label={ariaLabel || "Hero section"}
       className={cn("relative flex min-h-svh flex-col overflow-hidden bg-[#0a0a0a] text-white lg:min-h-[45rem]", className)}
     >
+      {/* Rich moving gradient with film grain behind hero */}
+      <GrainGradientBackground
+        className="absolute inset-0 z-0 opacity-70"
+        light="#160204"
+        soft="#33080b"
+        rich="#d91424"
+        deep="#0a0a0a"
+        speed={0.8}
+      />
+
       {/* Ambient Red & Dark Radial Glow */}
       <div
         aria-hidden="true"
