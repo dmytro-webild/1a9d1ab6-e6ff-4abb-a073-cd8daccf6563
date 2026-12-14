@@ -89,15 +89,6 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/waiting-client-repairing-is-done-black-keys-leaning-hood-automobile_146671-16578.jpg",
               imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile",
               shape: "code"
-            },
-            {
-              title: "Headlight Restoration",
-              description: "Wet sanding cloudy lenses back to crystal clear visibility with UV sealant.",
-              meta: "From £65",
-              href: "#cta-checker-flag-1",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193568.jpg",
-              imageAlt: "Close up on car care process",
-              shape: "pen"
             }
           ]}
         />
