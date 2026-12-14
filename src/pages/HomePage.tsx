@@ -29,6 +29,7 @@ export default function HomePage() {
           ]}
           imageSrc="https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg?_wi=1"
           imageAlt="Glossy black Audi sports car with professional detailing finish"
+          videoSrc="video://luxury black car mobile detailing polish application glossy car wash"
           primaryButton={{
             text: "BOOK YOUR DETAIL",
             href: "#cta-checker-flag-1"
