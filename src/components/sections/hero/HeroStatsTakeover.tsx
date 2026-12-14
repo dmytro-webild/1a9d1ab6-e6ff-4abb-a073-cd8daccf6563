@@ -8,7 +8,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import NickhoOdometer from "@/components/kit/NickhoOdometer";
-import GrainGradientBackground from "@/components/backgrounds/GrainGradientBackground";
+import FlutedGradientBackground from "@/components/backgrounds/FlutedGradientBackground";
 import { primeVideo } from "@/components/kit/videoPlayback";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -240,8 +240,8 @@ const HeroStatsTakeover = ({
         />
         {imageAlt && <p className="sr-only">{imageAlt}</p>}
 
-        {/* Rich moving gradient with film grain overlay */}
-        <GrainGradientBackground
+        {/* Soft ribbed glass gradient with film grain overlay */}
+        <FlutedGradientBackground
           className="absolute inset-0 z-10 opacity-60 pointer-events-none"
           light="#160204"
           soft="#33080b"
