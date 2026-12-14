@@ -1,10 +1,11 @@
-import { useState, useRef, useEffect, type PointerEvent } from "react";
+import { useRef, useEffect, type PointerEvent } from "react";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { MotionMedia } from "@/components/kit/Media";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+import BeforeAfterSplitSlider from "@/components/library/osmo/gallery/BeforeAfterSplitSlider";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -90,10 +91,6 @@ export default function GalleryBeforeAfter({
   ariaLabel,
   className,
 }: GalleryBeforeAfterProps) {
-  const [sliderPos, setSliderPos] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
-  const sliderRef = useRef<HTMLDivElement>(null);
-
   const reduce = useReducedMotion() ?? false;
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -118,34 +115,6 @@ export default function GalleryBeforeAfter({
 
   const go = (target: number) => {
     animate(position, target, reduce ? { duration: 0 } : { duration: 0.75, ease: SNAP });
-  };
-
-  const handleSliderMove = (clientX: number) => {
-    if (!sliderRef.current) return;
-    const rect = sliderRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percent = (x / rect.width) * 100;
-    setSliderPos(percent);
-  };
-
-  const onSliderPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    setIsDragging(true);
-    e.currentTarget.setPointerCapture(e.pointerId);
-    handleSliderMove(e.clientX);
-  };
-
-  const onSliderPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    handleSliderMove(e.clientX);
-  };
-
-  const onSliderPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    setIsDragging(false);
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -203,44 +172,13 @@ export default function GalleryBeforeAfter({
             <p className="text-xs text-muted-foreground font-mono uppercase">Drag handle to compare</p>
           </div>
 
-          <div
-            ref={sliderRef}
-            onPointerDown={onSliderPointerDown}
-            onPointerMove={onSliderPointerMove}
-            onPointerUp={onSliderPointerUp}
-            onPointerCancel={onSliderPointerUp}
-            className="relative aspect-[16/10] md:aspect-[16/9] w-full select-none overflow-hidden rounded-[var(--radius-image,1rem)] cursor-ew-resize touch-none"
-          >
-            {/* AFTER Image (Full background) */}
-            <img src={afterImageSrc} alt={afterImageAlt} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute top-4 right-4 z-10 rounded-full bg-black/70 px-3.5 py-1.5 backdrop-blur-md border border-white/20 text-xs font-mono font-bold uppercase text-white shadow-lg">
-              AFTER • Showroom Gloss
-            </div>
-
-            {/* BEFORE Image (Clipped overlay) */}
-            <div
-              style={{ clipPath: `polygon(0 0, ${sliderPos}% 0, ${sliderPos}% 100%, 0 100%)` }}
-              className="absolute inset-0 size-full"
-            >
-              <img src={beforeImageSrc} alt={beforeImageAlt} className="absolute inset-0 size-full object-cover" />
-              <div className="absolute top-4 left-4 z-10 rounded-full bg-primary/90 px-3.5 py-1.5 backdrop-blur-md text-xs font-mono font-bold uppercase text-white shadow-lg">
-                BEFORE • Heavy Dirt
-              </div>
-            </div>
-
-            {/* Divider Line & Slider Handle */}
-            <div
-              style={{ left: `${sliderPos}%` }}
-              className="absolute inset-y-0 z-20 w-1 -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"
-            >
-              <div className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-primary text-white shadow-2xl transition-transform active:scale-95">
-                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m9 18-6-6 6-6" />
-                  <path d="m15 6 6 6-6 6" />
-                </svg>
-              </div>
-            </div>
-          </div>
+          <BeforeAfterSplitSlider
+            beforeSrc={beforeImageSrc}
+            beforeAlt={beforeImageAlt}
+            afterSrc={afterImageSrc}
+            afterAlt={afterImageAlt}
+            initial={50}
+          />
         </div>
 
         {/* Feature 2: Side-by-Side Interior Restoration & Social Media Connect Card Grid */}

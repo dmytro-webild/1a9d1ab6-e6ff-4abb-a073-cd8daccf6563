@@ -1,5 +1,5 @@
 import HeroStatsTakeover from "@/components/sections/hero/HeroStatsTakeover";
-import FeaturesRideAlongRows from "@/components/sections/features/FeaturesRideAlongRows";
+import ParticleBento from "@/components/showcase/ParticleBento";
 import PricingLineColumns from "@/components/sections/pricing/PricingLineColumns";
 import GalleryBeforeAfter from "@/components/sections/gallery/GalleryBeforeAfter";
 import TestimonialHighlightSkip from "@/components/sections/testimonial/TestimonialHighlightSkip";
@@ -40,8 +40,9 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesRideAlongRows" data-webild-section-id="FeaturesRideAlongRows-1" data-section="services" data-scene>
-        <FeaturesRideAlongRows
+      <div id="services" data-webild-section="ParticleBento" data-webild-section-id="ParticleBento-1" data-section="services">
+        <ParticleBento
+          label="Bespoke Detailing Packages"
           title="Bespoke packages for every vehicle"
           items={[
             {
@@ -50,7 +51,8 @@ export default function HomePage() {
               meta: "From £45",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/man-wash-car-using-shampoo_1150-6983.jpg",
-              imageAlt: "Man wash car using shampoo"
+              imageAlt: "Man wash car using shampoo",
+              shape: "screen"
             },
             {
               title: "Deep Clean",
@@ -58,7 +60,8 @@ export default function HomePage() {
               meta: "From £110",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193595.jpg",
-              imageAlt: "Close up on car care process"
+              imageAlt: "Close up on car care process",
+              shape: "bag"
             },
             {
               title: "Paint Correction",
@@ -66,7 +69,8 @@ export default function HomePage() {
               meta: "From £250",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-man-cleaning-car-s-back-headlight-with-microfiber-cloth_181624-46344.jpg",
-              imageAlt: "Selective focus shot of a man cleaning cars back headlight with a microfiber cloth"
+              imageAlt: "Selective focus shot of a man cleaning car's back headlight with a microfiber cloth",
+              shape: "chart"
             },
             {
               title: "Ceramic Protection",
@@ -74,7 +78,8 @@ export default function HomePage() {
               meta: "From £350",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-cleaning-car-interior_23-2148194086.jpg",
-              imageAlt: "Close up of person cleaning car interior"
+              imageAlt: "Close up of person cleaning car interior",
+              shape: "globe"
             },
             {
               title: "Engine Bay Detail",
@@ -82,7 +87,8 @@ export default function HomePage() {
               meta: "From £60",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/waiting-client-repairing-is-done-black-keys-leaning-hood-automobile_146671-16578.jpg",
-              imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile"
+              imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile",
+              shape: "code"
             },
             {
               title: "Headlight Restoration",
@@ -90,10 +96,10 @@ export default function HomePage() {
               meta: "From £65",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193568.jpg",
-              imageAlt: "Close up on car care process"
+              imageAlt: "Close up on car care process",
+              shape: "pen"
             }
           ]}
-          viewText="Book"
         />
       </div>
 
