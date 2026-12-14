@@ -57,7 +57,7 @@ const HeroStatsTakeover = ({
   stats = [],
   imageSrc = "https://storage.googleapis.com/webild/users/user_3MynJX2C4rXmxt1dLDbwExEpz8M/uploaded-1796332869630-x4khrr8v.jpg?_wi=1",
   imageAlt = "",
-  videoSrc = "video://luxury black car mobile detailing polish application glossy car wash",
+  videoSrc = "https://videos.pexels.com/video-files/13643101/13643101-hd_1280_720_24fps.mp4",
   scrollLength = "250vh",
   highlight,
   primaryButton,
