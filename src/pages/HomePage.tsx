@@ -52,8 +52,7 @@ export default function HomePage() {
               meta: "From £45",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/man-wash-car-using-shampoo_1150-6983.jpg",
-              imageAlt: "Man wash car using shampoo",
-              shape: "screen"
+              imageAlt: "Man wash car using shampoo"
             },
             {
               title: "Deep Clean",
@@ -61,8 +60,7 @@ export default function HomePage() {
               meta: "From £110",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193595.jpg",
-              imageAlt: "Close up on car care process",
-              shape: "bag"
+              imageAlt: "Close up on car care process"
             },
             {
               title: "Paint Correction",
@@ -70,8 +68,7 @@ export default function HomePage() {
               meta: "From £250",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-man-cleaning-car-s-back-headlight-with-microfiber-cloth_181624-46344.jpg",
-              imageAlt: "Selective focus shot of a man cleaning car's back headlight with a microfiber cloth",
-              shape: "chart"
+              imageAlt: "Selective focus shot of a man cleaning car's back headlight with a microfiber cloth"
             },
             {
               title: "Ceramic Protection",
@@ -79,8 +76,7 @@ export default function HomePage() {
               meta: "From £350",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-cleaning-car-interior_23-2148194086.jpg",
-              imageAlt: "Close up of person cleaning car interior",
-              shape: "globe"
+              imageAlt: "Close up of person cleaning car interior"
             },
             {
               title: "Engine Bay Detail",
@@ -88,8 +84,7 @@ export default function HomePage() {
               meta: "From £60",
               href: "#cta-checker-flag-1",
               imageSrc: "https://img.b2bpic.net/free-photo/waiting-client-repairing-is-done-black-keys-leaning-hood-automobile_146671-16578.jpg",
-              imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile",
-              shape: "code"
+              imageAlt: "Waiting for the client. Repairing is done. Black keys leaning under the hood of automobile"
             }
           ]}
         />
